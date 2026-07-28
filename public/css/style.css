@@ -1,0 +1,111 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: #f7f7f7;
+}
+
+/*=============================
+            NAVBAR
+==============================*/
+
+header {
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.contenedor {
+  max-width: 1200px;
+  margin: auto;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  height: 90px;
+
+  padding: 0 30px;
+}
+
+.logo img {
+  height: 60px;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  list-style: none;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #555;
+
+  font-size: 17px;
+  font-weight: 600;
+
+  padding: 12px 18px;
+
+  border-radius: 12px;
+
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  color: #2ba6cb;
+}
+
+.activo {
+  color: #2ba6cb !important;
+}
+
+.boton-azul {
+  background: #27a9d2;
+  color: white !important;
+}
+
+.boton-azul:hover {
+  background: #1b93b9;
+}
+
+.boton-verde {
+  background: #c5d61f;
+  color: white !important;
+}
+
+.boton-verde:hover {
+  background: #b3c51b;
+}
+
+/*=============================
+            HERO
+==============================*/
+
+.hero {
+  max-width: 1200px;
+
+  margin: 70px auto;
+
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 45px;
+
+  margin-bottom: 20px;
+
+  color: #333;
+}
+
+.hero p {
+  font-size: 20px;
+
+  color: #666;
+}
