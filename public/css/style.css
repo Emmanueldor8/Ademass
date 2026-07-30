@@ -109,3 +109,200 @@ header {
 
   color: #666;
 }
+/*=============================
+            BANNER
+==============================*/
+
+.banner {
+  width: 100%;
+}
+
+.banner img {
+  width: 100%;
+  height: calc(100vh - 90px);
+  object-fit: cover;
+  display: block;
+}
+/*=========================================
+        ROCKSTAR DEVELOPERS
+==========================================*/
+
+.rockstars {
+  width: 100%;
+  background: #ffffff;
+  text-align: center;
+
+  padding: 110px 20px;
+}
+
+.rockstars .subtitulo {
+  color: #b9b9b9;
+
+  font-size: 20px;
+
+  letter-spacing: 3px;
+
+  text-transform: uppercase;
+
+  margin-bottom: 35px;
+}
+
+.rockstars h2 {
+  color: #2ba6cb;
+
+  font-size: 64px;
+
+  font-weight: 700;
+
+  margin-bottom: 70px;
+}
+
+.btn-rockstar {
+  display: inline-block;
+
+  text-decoration: none;
+
+  color: #c5d61f;
+
+  border: 3px solid #c5d61f;
+
+  border-radius: 50px;
+
+  padding: 22px 60px;
+
+  font-size: 18px;
+
+  font-weight: 700;
+
+  transition: 0.35s;
+}
+
+.btn-rockstar:hover {
+  background: #c5d61f;
+
+  color: #fff;
+}
+/*=========================================
+                FOOTER
+==========================================*/
+
+.footer {
+  background: #1d1d1d;
+  color: #bfbfbf;
+
+  padding: 70px 0 30px;
+}
+
+.footer-contenedor {
+  width: 90%;
+  max-width: 1200px;
+
+  margin: auto;
+
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 50px;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 220px;
+}
+
+.footer-logo {
+  width: 200px;
+
+  margin-bottom: 25px;
+}
+
+.footer-col h3 {
+  color: #2ba6cb;
+
+  margin-bottom: 20px;
+
+  font-size: 32px;
+}
+
+.footer-col p {
+  margin: 6px 0;
+
+  font-size: 18px;
+}
+
+.footer-col strong {
+  color: #fff;
+
+  margin-top: 20px;
+}
+
+.footer-col a {
+  color: #bfbfbf;
+
+  text-decoration: none;
+
+  margin: 8px 0;
+
+  transition: 0.3s;
+
+  font-size: 18px;
+}
+
+.footer-col a:hover {
+  color: #2ba6cb;
+}
+
+.redes {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 10px;
+}
+
+.redes a {
+  width: 45px;
+  height: 45px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #2ba6cb;
+
+  color: #fff;
+
+  border-radius: 6px;
+
+  font-size: 20px;
+}
+
+.discord {
+  margin-top: 35px;
+
+  background: #6f2cff !important;
+
+  color: #fff !important;
+
+  padding: 15px 25px;
+
+  border-radius: 8px;
+
+  display: inline-block;
+
+  width: max-content;
+}
+
+.copyright {
+  text-align: center;
+
+  margin-top: 60px;
+
+  color: #999;
+
+  font-size: 17px;
+}
