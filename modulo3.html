@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      color: #222;
+    }
+
+    /* ==================== NAVBAR ==================== */
+    .top-bar {
+      width: 100%;
+      height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 99999;
+      padding: 0 42px;
+      background-color: #fff;
+      box-shadow: 2px 2px 5px #ccc;
+    }
+
+    .top-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #222;
+    }
+
+    .top-logo .logo-icono {
+      width: 35px;
+      height: 35px;
+      border: 6px solid #08a9c8;
+      border-radius: 10px 10px 10px 2px;
+      position: relative;
+    }
+
+    .top-logo .logo-icono::after {
+      content: "";
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: #c9e500;
+      border-radius: 3px;
+      right: -18px;
+      top: 3px;
+    }
+
+    .top-logo strong {
+      margin-left: 10px;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .top-nav a {
+      position: relative;
+      padding: 25px 0;
+      text-decoration: none;
+      color: #333;
+      font-size: 15px;
+      font-weight: 700;
+      transition: color .2s ease;
+    }
+
+    .top-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 17px;
+      width: 0;
+      height: 2px;
+      background: #08a9c8;
+      transition: width .25s ease;
+    }
+
+    .top-nav a:hover,
+    .top-nav a.activo {
+      color: #08a9c8;
+    }
+
+    .top-nav a:hover::after,
+    .top-nav a.activo::after {
+      width: 100%;
+    }
+
+    .top-nav .boton-acceso {
+      padding: 11px 20px;
+      border-radius: 7px;
+      background: #08a9c8;
+      color: #fff;
+    }
+
+    .top-nav .boton-acceso::after {
+      display: none;
+    }
+
+    .top-nav .boton-acceso:hover {
+      background: #078ea8;
+      color: #fff;
+    }
+
+    /* ==================== BOTÓN MENÚ MÓVIL ==================== */
+    .menu-toggle {
+      display: none;
+      border: none;
+      background: #303030;
+      color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 21px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==================== PANEL LATERAL ==================== */
+    .panel-menu {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 99998;
+      width: 270px;
+      padding: 95px 20px 25px;
+      background: #fff;
+      box-shadow: 5px 0 18px rgba(0, 0, 0, .18);
+      transform: translateX(-100%);
+      transition: transform .3s ease;
+    }
+
+    .panel-menu.abierto {
+      transform: translateX(0);
+    }
+
+    .panel-menu h2 {
+      margin-bottom: 18px;
+      font-size: 22px;
+      color: #333;
+    }
+
+    .panel-menu a {
+      display: block;
+      padding: 13px 14px;
+      margin-bottom: 8px;
+      border-radius: 9px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .panel-menu a:hover,
+    .panel-menu a.activo {
+      background: #f0f0f0;
+      transform: translateX(4px);
+    }
+
+    .fondo-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 998;
+      background: rgba(0, 0, 0, .25);
+      opacity: 0;
+      pointer-events: none;
+      transition: .3s ease;
+    }
+
+    .fondo-menu.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ==================== CAMPUS ==================== */
+    .campus {
+      width: min(1160px, calc(100% - 90px));
+      margin: 0 auto;
+      padding: 120px 0 70px;
+    }
+
+    .campus-titulo {
+      margin-bottom: 34px;
+      text-align: center;
+    }
+
+    .campus-titulo h1 {
+      margin-bottom: 10px;
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 800;
+      color: #252525;
+    }
+
+    .campus-titulo p {
+      max-width: 700px;
+      margin: auto;
+      color: #666;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* Tarjetas como las de la imagen de referencia */
+    .cards-campus {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .card-campus {
+      position: relative;
+      height: 405px;
+      overflow: hidden;
+      border-radius: 12px 12px 0 0;
+      background: #ddd;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, .08);
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .card-campus:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 28px rgba(0, 0, 0, .18);
+    }
+
+    .card-campus img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform .45s ease;
+    }
+
+    .card-campus:hover img {
+      transform: scale(1.05);
+    }
+
+    .card-campus::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, .76) 0%,
+        rgba(0, 0, 0, .30) 28%,
+        rgba(0, 0, 0, 0) 63%
+      );
+      pointer-events: none;
+    }
+
+    .card-contenido {
+      position: absolute;
+      z-index: 2;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 22px 14px 14px;
+      text-align: center;
+    }
+
+    .card-contenido h2 {
+      margin-bottom: 11px;
+      color: #fff;
+      font-size: 28px;
+      font-weight: 800;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, .75);
+    }
+
+    .card-contenido a {
+      display: inline-block;
+      padding: 9px 20px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .96);
+      color: #222;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: .25s ease;
+    }
+
+    .card-campus:hover .card-contenido a {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==================== PIE ==================== */
+    footer {
+      margin-top: 60px;
+      padding: 48px 7% 32px;
+      background: #303030;
+      color: #fff;
+    }
+
+    .footer-contenido {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr 1fr;
+      gap: 45px;
+      max-width: 1250px;
+      margin: 0 auto;
+    }
+
+    .footer-marca .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .logo-simbolo {
+      width: 46px;
+      height: 46px;
+      border: 7px solid #0ea8c7;
+      border-radius: 12px 12px 12px 3px;
+      transform: rotate(0deg);
+      position: relative;
+    }
+
+    .logo-simbolo::after {
+      content: "";
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      border-radius: 3px;
+      background: #c9e500;
+      right: -17px;
+      top: 2px;
+    }
+
+    .footer-logo span {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .footer-logo small {
+      position: absolute;
+      margin: 30px 0 0 2px;
+      color: #c9e500;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .footer-marca p {
+      margin-top: 8px;
+      color: #fff;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .footer-col h3 {
+      margin-bottom: 14px;
+      color: #4bb8d5;
+      font-size: 17px;
+    }
+
+    .footer-col a {
+      display: block;
+      margin-bottom: 9px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      line-height: 1.45;
+      transition: .2s ease;
+    }
+
+    .footer-col a:hover {
+      color: #4bb8d5;
+      transform: translateX(3px);
+    }
+
+    .footer-copy {
+      max-width: 1250px;
+      margin: 36px auto 0;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.15);
+      text-align: center;
+      color: #bbb;
+      font-size: 13px;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1000px) {
+      .top-bar {
+        padding: 0 22px;
+      }
+
+      .top-nav {
+        gap: 18px;
+      }
+
+      .top-nav a {
+        font-size: 14px;
+      }
+
+      .cards-campus {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-contenido {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .top-bar {
+        height: 62px;
+        padding: 0 15px;
+      }
+
+      .top-logo strong {
+        font-size: 21px;
+      }
+
+      .top-nav {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .campus {
+        width: min(100% - 30px, 470px);
+        padding-top: 80px;
+      }
+
+      .cards-campus {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .card-campus {
+        height: 390px;
+      }
+
+      .card-contenido h2 {
+        font-size: 25px;
+      }
+
+      .footer-contenido {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      footer {
+        padding-left: 28px;
+        padding-right: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ==================== MENÚ ==================== -->
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="top-bar">
+    <a class="top-logo" href="index.html">
+      <div class="logo-icono"></div>
+      <strong>Ademass</strong>
+    </a>
+
+    <nav class="top-nav" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="modulo1.html">Rockstars</a>
+      <a href="modulo2.html">Blog</a>
+      <a class="activo" href="modulo3.html">Campus</a>
+      <a class="boton-acceso" href="modulo4.html">Acceder</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+  </header>
+
+  <aside class="panel-menu" id="panelMenu">
+    <h2>Navegación</h2>
+    <a href="index.html">Inicio</a>
+    <a href="modulo1.html">Rockstars</a>
+    <a href="modulo2.html">Blog</a>
+    <a class="activo" href="modulo3.html">Campus</a>
+    <a href="modulo4.html">Acceder/Registro</a>
+  </aside>
+
+  <div class="fondo-menu" id="fondoMenu"></div>
+
+  <!-- ==================== CAMPUS ==================== -->
+  <main class="campus">
+    <div class="campus-titulo">
+      <h1>Campus</h1>
+      <p>
+        Explora los diferentes espacios disponibles dentro de nuestro campus
+        y accede rápidamente a cada sección.
+      </p>
+    </div>
+
+    <section class="cards-campus" aria-label="Secciones del campus">
+      <article class="card-campus" onclick="location.href='rutas.html'">
+        <img src="public/img/foto2.png" alt="Hojas de ruta" />
+        <div class="card-contenido">
+          <h2>Hojas de ruta</h2>
+          <a href="rutas.html">Ingresar</a>
+        </div>
+      </article>
+
+      <article class="card-campus" onclick="location.href='cursos.html'">
+        <img src="public/img/foto1.png" alt="Cursos" />
+        <div class="card-contenido">
+          <h2>Cursos</h2>
+          <a href="cursos.html">Ingresar</a>
+        </div>
+      </article>
+
+      <article class="card-campus" onclick="location.href='certificaciones.html'">
+        <img src="public/img/foto3.png" alt="Certificaciones" />
+        <div class="card-contenido">
+          <h2>Certificaciones</h2>
+          <a href="certificaciones.html">Ingresar</a>
+        </div>
+      </article>
+
+      <article class="card-campus" onclick="location.href='empleo.html'">
+        <img src="public/img/foto4.png" alt="Empleo" />
+        <div class="card-contenido">
+          <h2>Empleo</h2>
+          <a href="empleo.html">Ingresar</a>
+        </div>
+      </article>
+
+      <article class="card-campus" onclick="location.href='foro.html'">
+        <img src="public/img/foto5.png" alt="Foro" />
+        <div class="card-contenido">
+          <h2>Foro</h2>
+          <a href="foro.html">Ingresar</a>
+        </div>
+      </article>
+
+      <article class="card-campus" onclick="location.href='red-social.html'">
+        <img src="public/img/foto6.png" alt="Red Social" />
+        <div class="card-contenido">
+          <h2>Red Social</h2>
+          <a href="red-social.html">Ingresar</a>
+        </div>
+      </article>
+
+      <article class="card-campus" onclick="location.href='amigos.html'">
+        <img src="public/img/foto7.png" alt="Amigos" />
+        <div class="card-contenido">
+          <h2>Amigos</h2>
+          <a href="amigos.html">Ingresar</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-contenido">
+      <div class="footer-marca">
+        <div class="footer-logo">
+          <div class="logo-simbolo"></div>
+          <div style="position: relative;">
+            <span>AD</span><small>Training Development</small>
+          </div>
+        </div>
+        <p>Ademass Training Development S.L.</p>
+        <p>Polo Nacional de Contenidos Digitales</p>
+        <p>29003 Málaga</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Links</h3>
+        <a href="rutas.html">Hojas de ruta</a>
+        <a href="cursos.html">Cursos</a>
+        <a href="certificaciones.html">Certificaciones</a>
+        <a href="modulo4.html">Acceso / Registro</a>
+        <a href="index.html">Landing</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <a href="#">Política de privacidad</a>
+        <a href="#">Términos de uso</a>
+        <a href="#">Aviso legal</a>
+        <a href="#">Política de cookies</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contacto</h3>
+        <a href="mailto:info@ademass.com">info@ademass.com</a>
+        <a href="mailto:soporte@ademass.com">soporte@ademass.com</a>
+        <a href="mailto:contrataciones@ademass.com">contrataciones@ademass.com</a>
+        <a href="mailto:negocio@ademass.com">negocio@ademass.com</a>
+        <a href="mailto:administracion@ademass.com">administracion@ademass.com</a>
+      </div>
+    </div>
+
+    <div class="footer-copy">
+      <p>© 2026 - Nombre del Proyecto | ADSO - SENA</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const panelMenu = document.getElementById('panelMenu');
+    const fondoMenu = document.getElementById('fondoMenu');
+
+    function alternarMenu() {
+      panelMenu.classList.toggle('abierto');
+      fondoMenu.classList.toggle('visible');
+    }
+
+    menuToggle.addEventListener('click', alternarMenu);
+    fondoMenu.addEventListener('click', alternarMenu);
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && panelMenu.classList.contains('abierto')) {
+        alternarMenu();
+      }
+    });
+  </script>
+</body>
+</html>
